@@ -3,8 +3,8 @@ type: documentation
 alias: ["Deep Ultra OS Workflow Pipeline", "AI-Suplex Assembly Line", "7‑7‑7 Execution Engine"]
 tags: [workflow-pipeline, specification, deep-ultra-os, assembly-line]
 created: 2026-04-16
-updated: 2026-10-17
-version: 3.0
+updated: 2026-12-22
+version: 3.1
 status: active
 ---
 
@@ -129,9 +129,9 @@ AI-Suplex-777/
 
 ---
 
-## 🔄 SAVE CONTEXT PROTOCOL (v3 · instance-scoped)
+## 🔄 SAVE CONTEXT PROTOCOL (v4 · instance-scoped · close-packet)
 
-**Key Principle:** A Weekly Tasklist is a plan. A Daily Tasklist is a session. A **thread is a lane; an instance is a window.**
+**Key Principle:** A Weekly Tasklist is a plan. A Daily Tasklist is a session. A **thread is a lane; an instance is a window** (client-facing: **Workspace** — see `Spec — Context & Threads.md` v2.5).
 
 | Concept | Definition | Why It Matters |
 |---------|------------|----------------|
@@ -139,8 +139,8 @@ AI-Suplex-777/
 | **Daily Tasklist** | Execution unit for one day (15-20 tasks) | Fits within model context window |
 | **Session** | End-to-end execution of ONE daily tasklist | Enables proper session end + 3lm cycle |
 | **Context Core** | Phase 0 of every tasklist: `node Tools/3lm.js start --context` | Staleness guard + generated session context prime the mission |
-| **Instance** | One context file per open window | Prevents N windows from overwriting one brief |
-| **Save Context** | Write → append (same instance) → archive (on close) | Ensures no knowledge is lost, no file is clobbered |
+| **Instance / Workspace** | One context file per open window (`Define Workspace` / `Kickstart Workspace`) | Prevents N windows from overwriting one brief |
+| **Save Context / Close Workspace** | Write → append (same instance) → close packet (`Inbox/`) → archive (on close) | Ensures no knowledge is lost, no file is clobbered, and daily-tasks reconciles diffs cleanly |
 
 ### The four threads
 
@@ -153,13 +153,13 @@ AI-Suplex-777/
 
 ### Save Context steps
 
-1. **Resolve the instance** — supply `Thread` + `Instance` (+ `Writer`) to `AI-Suplex: Save Context`.
+1. **Resolve the instance** — supply `Thread` + `Instance` (+ `Writer`) to `AI-Suplex: Save Context` (or `Close Workspace`).
 2. **Write** — `Context Kick-start/Active/{thread}-{ref}-{slug}.md` (or `{thread}.md` for singletons).
 3. **Append** — a later save to the **same instance** updates in place; a new window is a new file.
-4. **Archive on close** — only this instance's file → `Archived/{YYYY-MM-DD}-{thread}-{ref}-{slug}.md`.
+4. **Close = packet, then archive (R4 + R12)** — write a close packet to `Context Kick-start/Inbox/{YYYY-MM-DD}-{thread}-{ref}-{slug}.md`, then move only this instance's file → `Archived/{YYYY-MM-DD}-{thread}-{ref}-{slug}.md`. Daily-tasks reconciles packets into the Active Mission Context and consumes them to `Consumed/`.
 5. **Close with the commit** — `node Tools/3lm.js sync` (a committer, serialized). A producer never writes `Memory/` or syncs.
 
-> **`AGENTS.md` (Active Mission Context) has one writer — the daily-tasks thread.** Every other thread states *"AGENTS.md unchanged."*
+> **`Context Kick-start/Active Mission Context.md` has one writer — the daily-tasks thread (R2).** Every other thread leaves it unchanged and proposes deltas via a close packet in `Inbox/`.
 >
 > **North Star:** "Each new session starts smarter than the last."
 
@@ -177,7 +177,7 @@ AI-Suplex-777/
 1. Leverage **Non‑Linear Entry** points for efficiency
 2. Customize **Additional Instructions** for personal workflows
 3. Develop **Custom Commands** for recurring tasks
-4. Utilize **Ultra Edition Wiki** for deep knowledge organization
+4. Extend 777 with **AI-Suplex Ultra (OSS Power-User Pack)** (AS MC · Skill Evolution · Knowledge Graph & Projections · Vault Forensics) or graduate to **AI-Suplex Hustle** for the turnkey GUI
 
 ### **For Teams**
 1. Standardize **Additional Instructions** for consistency
@@ -202,7 +202,7 @@ AI-Suplex-777/
 
 **TWABAM ⚡!** This specification defines the complete Deep Ultra OS Workflow Pipeline – a structured yet flexible execution engine that transforms chaotic work into measurable progress. The system scales from simple task tracking to deep knowledge engineering while maintaining the core mission: **B‑Bomb production at velocity**.
 
-**Pipeline Status:** ACTIVE | **Version:** 3.0 | **Last Updated:** 2026-10-17
+**Pipeline Status:** ACTIVE | **Version:** 3.1 | **Last Updated:** 2026-12-22
 
 
 

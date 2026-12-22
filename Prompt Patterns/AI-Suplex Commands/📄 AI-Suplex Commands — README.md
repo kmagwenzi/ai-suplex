@@ -1,8 +1,9 @@
 ---
 type: documentation
 title: "AI-Suplex Commands — Documentation"
-version: 2.0
+version: 2.1
 date: 2026-07-25
+updated: 2026-12-22
 tags: [ai-suplex-commands, prompt-patterns, executable-prompts, documentation]
 ---
 
@@ -33,6 +34,16 @@ ADDITIONAL: <instructions>
 | `CONTENT` | ✅ (at least one source) | The input material |
 | `ADDITIONAL` | ⬜ Optional | Post-generation instructions |
 
+## 🌟 Day-One 5 (Start Here)
+
+New to AI-Suplex 777? You only need these **five commands** to run the full execution & memory loop — treat the rest of the table below as progressive disclosure:
+
+1. `AI-Suplex: Kickstart` — load live mission + memory context (`3lm start --context`)
+2. `AI-Suplex: Session Start` — open a session from a daily tasklist
+3. `AI-Suplex: Artifact Capture` — save work-in-progress outputs + extract lessons
+4. `AI-Suplex: Save Context` — persist your instance's state cleanly before switching windows
+5. `AI-Suplex: Session End Report` — close the session + run the 3lm memory loop
+
 ## 📋 Available Commands
 
 | Command | Pattern | Role | Output |
@@ -44,7 +55,7 @@ ADDITIONAL: <instructions>
 | `AI-Suplex: Artifact Capture(youtube)` | `⚡ Command — Artifact Capture (YouTube).md` | Builder | Study-notes artifact from a YouTube video (transcribe → IBM note format → memory loop) |
 | `AI-Suplex: Session End Report` | `📄 Pattern - Session End Report.md` | Architect | Full session report with memory loop |
 | `AI-Suplex: Session Start` | `📄 Pattern - Session Start Prompt Generation.md` | Architect | Session start prompt from tasklist |
-| `AI-Suplex: Save Context` | `⚡ Command — Save Context.md` | Builder | Thread-owned context file (`{prefix}cycle-X-week-Y-…`); archives only its own predecessor; AGENTS.md untouched unless the daily-tasks thread |
+| `AI-Suplex: Save Context` | `⚡ Command — Save Context.md` | Builder | Instance-scoped context file (`Active/{thread}-{ref}-{slug}.md` or singleton); appends in place; on close writes a close packet to `Inbox/` then archives itself (R4 + R12); AMC untouched unless `daily-tasks` |
 | `AI-Suplex: Define Workspace` | `⚡ Command — Define Workspace.md` | Builder | Create a workspace brief (type → lane → ref → slug); never runs |
 | `AI-Suplex: Kickstart Workspace` | `⚡ Command — Kickstart Workspace.md` | Builder | Load and run a defined workspace; never creates |
 | `AI-Suplex: Close Workspace` | `⚡ Command — Close Workspace.md` | Builder | File the brief, deposit a close packet, archive tasklist + context file, name the next step |

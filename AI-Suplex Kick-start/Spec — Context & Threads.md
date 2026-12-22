@@ -444,7 +444,7 @@ parent: null                 # prior instance file when resumed
 
 ## 10 · The close-packet sweep — implementation plan (v2.3)
 
-> **Status: 🔄 in progress — 2026-11-06.**
+> **Status: ✅ landed (v2.3–v2.5).** Close packets (`Inbox/` → `Consumed/`), client-facing Workspace terminology (`Define Workspace` / `Kickstart Workspace` / `Close Workspace`), and packet-then-archive (R4 + R12) are implemented and live.
 
 | # | Artifact | Change | Owner |
 |---|---|---|---|
